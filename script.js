@@ -271,15 +271,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 const courses = semesters[sem];
                 const activeApproved = getActiveApproved();
 
-                const availableCourses = courses.filter(course => {
-                    return isUnlocked(course) &&
-                        !activeApproved.includes(course.code);
+                // Si falta aprobar algún ramo del semestre (esté desbloqueado
+                // o no), se aprueba el semestre completo.
+                const pendingCourses = courses.filter(course => {
+                    return !activeApproved.includes(course.code);
                 });
 
-                // ===== APROBAR RAMOS DISPONIBLES =====
-                if (availableCourses.length > 0) {
+                // ===== APROBAR EL SEMESTRE COMPLETO =====
+                if (pendingCourses.length > 0) {
 
-                    availableCourses.forEach(course => {
+                    pendingCourses.forEach(course => {
                         if (!activeApproved.includes(course.code)) {
                             activeApproved.push(course.code);
                         }
