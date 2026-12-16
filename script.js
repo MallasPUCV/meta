@@ -458,30 +458,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 // ===== APROBAR / DESAPROBAR =====
                 // =================================
 
-                if (unlocked || isCourseApproved) {
+                // Cualquier ramo se puede marcar, aunque esté bloqueado.
+                div.addEventListener("click", () => {
 
-                    div.addEventListener("click", () => {
+                    if (getActiveApproved().includes(course.code)) {
 
-                        if (getActiveApproved().includes(course.code)) {
+                        removeWithDependents(course.code);
 
-                            removeWithDependents(course.code);
+                    } else {
 
-                        } else {
+                        getActiveApproved().push(course.code);
+                    }
 
-                            getActiveApproved().push(course.code);
-                        }
+                    // En modo edición nunca se guarda en localStorage.
+                    if (!editMode) {
+                        localStorage.setItem(
+                            STORAGE_KEY,
+                            JSON.stringify(approved)
+                        );
+                    }
 
-                        // En modo edición nunca se guarda en localStorage.
-                        if (!editMode) {
-                            localStorage.setItem(
-                                STORAGE_KEY,
-                                JSON.stringify(approved)
-                            );
-                        }
-
-                        render();
-                    });
-                }
+                    render();
+                });
 
                 semDiv.appendChild(div);
             });
